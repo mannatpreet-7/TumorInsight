@@ -1,0 +1,10 @@
+test_id,test_type,n_patients,statistic_name,statistic,dof,p_value_raw,p_value_holm,p_value_bh_fdr,significant_bh_0_05,effect_size_name,effect_size,effect_size_ci_low,effect_size_ci_high,odds_ratio,or_ci_low,or_ci_high
+density_vs_cancer_consistent,Chi-Square,2626,chi2,10.7967,1.0,0.001017,0.005964,0.00167,True,Cramer's V,0.0641,0.0254,0.1012,1.4875,1.1725,1.887
+density_3class_vs_cancer,Chi-Square,2636,chi2,10.8402,2.0,0.004427,0.01328,0.005691,True,Cramer's V,0.0641,0.0305,0.1058,,,
+density_any_dense_vs_cancer,Chi-Square,2636,chi2,10.6287,1.0,0.001113,0.005964,0.00167,True,Cramer's V,0.0635,0.0237,0.1032,1.4816,1.1685,1.8787
+density_strict_dense_vs_cancer,Chi-Square,2636,chi2,10.8386,1.0,0.000994,0.005964,0.00167,True,Cramer's V,0.0641,0.0242,0.1046,1.4879,1.1732,1.8869
+age_vs_cancer_mwu,Mann-Whitney U,2636,U,372949.0,,0.614561,0.614561,0.614561,False,Rank-biserial r,0.0174,-0.0636,0.094,,,
+age_bracket_vs_cancer,Chi-Square,2636,chi2,50.8639,5.0,0.0,0.0,0.0,True,Cramer's V,0.1389,0.1027,0.1921,,,
+age_ge_50_vs_cancer,Chi-Square,2636,chi2,2.6858,1.0,0.101249,0.202497,0.113905,False,Cramer's V,0.0319,0.0019,0.0686,1.217,0.962,1.5397
+age_vs_density_consistent_mwu,Mann-Whitney U,2626,U,450766.5,,0.0,0.0,0.0,True,Rank-biserial r,-0.4353,-0.4745,-0.3954,,,
+age_lt_50_vs_density_consistent,Chi-Square,2626,chi2,315.359,1.0,0.0,0.0,0.0,True,Cramer's V,0.3465,0.3117,0.3824,4.7694,3.989,5.7026

@@ -1,0 +1,228 @@
+{
+  "model_path": "models\\random_forest.joblib",
+  "model_type": "RandomForestClassifier (saved pipeline, not retrained)",
+  "shap_version": "0.54.1",
+  "explainer_type": "shap.TreeExplainer (class 1 = cancer)",
+  "base_value_probability": 0.5,
+  "held_out_test_split": {
+    "total_test_images": 1818,
+    "total_test_patients": 528,
+    "test_positive_images": 175,
+    "test_positive_rate": 0.0963,
+    "train_test_patient_overlap": 0
+  },
+  "reproducible_subsample": {
+    "sample_images": 300,
+    "sample_unique_patients": 235,
+    "sample_positive_images": 29,
+    "sample_positive_rate": 0.0967,
+    "stratified_by": "is_cancer",
+    "random_state": 42
+  },
+  "additivity_verification": {
+    "max_encoded_reconstruction_error": 4.066191827689636e-15,
+    "max_original_aggregation_error": 4.066191827689636e-15
+  },
+  "original_feature_importance": [
+    {
+      "feature": "age_years",
+      "mean_abs_shap": 0.118932,
+      "importance_share_pct": 43.71,
+      "mean_signed_shap": -0.089843,
+      "median_signed_shap": -0.101773,
+      "std_shap": 0.104182,
+      "min_shap": -0.269777,
+      "max_shap": 0.210922
+    },
+    {
+      "feature": "mammography_type",
+      "mean_abs_shap": 0.080652,
+      "importance_share_pct": 29.64,
+      "mean_signed_shap": -0.030173,
+      "median_signed_shap": 0.011964,
+      "std_shap": 0.102363,
+      "min_shap": -0.313519,
+      "max_shap": 0.117718
+    },
+    {
+      "feature": "breast_density",
+      "mean_abs_shap": 0.044118,
+      "importance_share_pct": 16.22,
+      "mean_signed_shap": 0.004921,
+      "median_signed_shap": -0.005618,
+      "std_shap": 0.056503,
+      "min_shap": -0.145576,
+      "max_shap": 0.154747
+    },
+    {
+      "feature": "laterality",
+      "mean_abs_shap": 0.025348,
+      "importance_share_pct": 9.32,
+      "mean_signed_shap": -0.003374,
+      "median_signed_shap": -0.00133,
+      "std_shap": 0.032869,
+      "min_shap": -0.097241,
+      "max_shap": 0.078913
+    },
+    {
+      "feature": "mammography_view",
+      "mean_abs_shap": 0.003015,
+      "importance_share_pct": 1.11,
+      "mean_signed_shap": -0.001709,
+      "median_signed_shap": -0.001747,
+      "std_shap": 0.003578,
+      "min_shap": -0.013494,
+      "max_shap": 0.010243
+    }
+  ],
+  "encoded_feature_importance": [
+    {
+      "encoded_feature": "num__age_years",
+      "display_name": "age_years",
+      "original_feature": "age_years",
+      "mean_abs_shap": 0.118932,
+      "importance_share_pct": 43.62,
+      "mean_signed_shap": -0.089843,
+      "std_shap": 0.104182
+    },
+    {
+      "encoded_feature": "cat__mammography_type_C-view",
+      "display_name": "mammography_type = C-view",
+      "original_feature": "mammography_type",
+      "mean_abs_shap": 0.04222,
+      "importance_share_pct": 15.49,
+      "mean_signed_shap": -0.015715,
+      "std_shap": 0.053437
+    },
+    {
+      "encoded_feature": "cat__mammography_type_2D-Mammo",
+      "display_name": "mammography_type = 2D-Mammo",
+      "original_feature": "mammography_type",
+      "mean_abs_shap": 0.038458,
+      "importance_share_pct": 14.11,
+      "mean_signed_shap": -0.014458,
+      "std_shap": 0.048964
+    },
+    {
+      "encoded_feature": "cat__breast_density_not_dense",
+      "display_name": "breast_density = not_dense",
+      "original_feature": "breast_density",
+      "mean_abs_shap": 0.022335,
+      "importance_share_pct": 8.19,
+      "mean_signed_shap": 0.002556,
+      "std_shap": 0.028711
+    },
+    {
+      "encoded_feature": "cat__breast_density_dense",
+      "display_name": "breast_density = dense",
+      "original_feature": "breast_density",
+      "mean_abs_shap": 0.021817,
+      "importance_share_pct": 8.0,
+      "mean_signed_shap": 0.002366,
+      "std_shap": 0.027848
+    },
+    {
+      "encoded_feature": "cat__laterality_R",
+      "display_name": "laterality = R",
+      "original_feature": "laterality",
+      "mean_abs_shap": 0.013197,
+      "importance_share_pct": 4.84,
+      "mean_signed_shap": -0.001741,
+      "std_shap": 0.017197
+    },
+    {
+      "encoded_feature": "cat__laterality_L",
+      "display_name": "laterality = L",
+      "original_feature": "laterality",
+      "mean_abs_shap": 0.012226,
+      "importance_share_pct": 4.48,
+      "mean_signed_shap": -0.001633,
+      "std_shap": 0.015752
+    },
+    {
+      "encoded_feature": "cat__mammography_view_CC",
+      "display_name": "mammography_view = CC",
+      "original_feature": "mammography_view",
+      "mean_abs_shap": 0.001763,
+      "importance_share_pct": 0.65,
+      "mean_signed_shap": -0.000892,
+      "std_shap": 0.002076
+    },
+    {
+      "encoded_feature": "cat__mammography_view_MLO",
+      "display_name": "mammography_view = MLO",
+      "original_feature": "mammography_view",
+      "mean_abs_shap": 0.001692,
+      "importance_share_pct": 0.62,
+      "mean_signed_shap": -0.000817,
+      "std_shap": 0.002028
+    }
+  ],
+  "directional_category_summary": {
+    "age_years": {
+      "spearman_rho_vs_shap": 0.4622,
+      "spearman_p_value": 2.7696275902988492e-17
+    },
+    "breast_density": {
+      "dense": {
+        "sample_count": 133,
+        "mean_shap": 0.053004,
+        "median_shap": 0.051907
+      },
+      "not_dense": {
+        "sample_count": 167,
+        "mean_shap": -0.033372,
+        "median_shap": -0.026366
+      }
+    },
+    "laterality": {
+      "L": {
+        "sample_count": 137,
+        "mean_shap": 0.01333,
+        "median_shap": 0.013305
+      },
+      "R": {
+        "sample_count": 163,
+        "mean_shap": -0.017413,
+        "median_shap": -0.015421
+      }
+    },
+    "mammography_type": {
+      "2D-Mammo": {
+        "sample_count": 190,
+        "mean_shap": 0.037416,
+        "median_shap": 0.038798
+      },
+      "C-view": {
+        "sample_count": 110,
+        "mean_shap": -0.146917,
+        "median_shap": -0.152013
+      }
+    },
+    "mammography_view": {
+      "CC": {
+        "sample_count": 154,
+        "mean_shap": -0.00302,
+        "median_shap": -0.002629
+      },
+      "MLO": {
+        "sample_count": 146,
+        "mean_shap": -0.000326,
+        "median_shap": -0.000456
+      }
+    }
+  },
+  "limitations": [
+    "Explains the saved Random Forest classifier's learned associations (held-out test ROC-AUC = 0.5665, PR-AUC = 0.1485), not causal biological risk factors.",
+    "Because the metadata-only model has modest discriminative signal without mammogram pixels or radiomics, SHAP magnitudes reflect weak tabular patterns rather than diagnostic biomarkers.",
+    "Age and breast density are strongly inversely correlated in this cohort (patient-level rank-biserial r = -0.4353); TreeExplainer path-dependent attribution splits shared variance across correlated features depending on tree split order.",
+    "Aggregating one-hot encoded dummies back to original categorical variables preserves exact additive sample contributions (phi_orig = sum(phi_dummies)), but opposite category effects can partially cancel in raw means; directionality should be read from category-level means and the beeswarm summary plot.",
+    "Computed on a stratified subsample (n = 300) of the held-out patient-grouped test split (n = 1,818) for reproducibility and runtime efficiency; all outputs are strictly aggregate and contain no patient or sample identifiers."
+  ],
+  "artifacts": {
+    "global_importance_figure": "outputs\\figures\\08_shap_global_importance.png",
+    "beeswarm_summary_figure": "outputs\\figures\\09_shap_summary_beeswarm.png",
+    "original_importance_csv": "outputs\\tables\\shap_original_feature_importance.csv",
+    "encoded_importance_csv": "outputs\\tables\\shap_encoded_feature_importance.csv"
+  }
+}

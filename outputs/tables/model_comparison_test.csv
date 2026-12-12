@@ -1,0 +1,5 @@
+model,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp
+Logistic Regression,0.1359,0.7029,0.2278,0.6012,0.1266,861,782,52,123
+Gradient Boosting,0.1359,0.4171,0.2051,0.5833,0.1465,1179,464,102,73
+Random Forest,0.1388,0.3943,0.2054,0.5665,0.1485,1215,428,106,69
+DummyClassifier (Stratified),0.0455,0.0457,0.0456,0.4717,0.0939,1475,168,167,8

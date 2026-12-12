@@ -1,0 +1,554 @@
+{
+  "features_used": [
+    "age_years",
+    "breast_density",
+    "laterality",
+    "mammography_type",
+    "mammography_view"
+  ],
+  "excluded_leakage_columns": [
+    "birads_category",
+    "cancer_label",
+    "ground_truth_report",
+    "has_ground_truth_report",
+    "has_icd11_code",
+    "icd11_code",
+    "is_cancer",
+    "patient_id",
+    "sample_id",
+    "sample_type_id"
+  ],
+  "splitting_strategy": "Outer 5-fold StratifiedGroupKFold (80% train / 20% test) + Inner 5-fold StratifiedGroupKFold CV",
+  "imbalance_handling": "Training-only balanced class_weight / sample_weight (no validation/test resampling)",
+  "split_summary": {
+    "train_images": 7279,
+    "train_patients": 2108,
+    "train_positive_images": 701,
+    "train_positive_rate": 0.0963,
+    "test_images": 1818,
+    "test_patients": 528,
+    "test_positive_images": 175,
+    "test_positive_rate": 0.0963,
+    "patient_overlap_count": 0
+  },
+  "models": {
+    "dummy_classifier": {
+      "display_name": "DummyClassifier (Stratified)",
+      "cv_5fold": {
+        "precision_mean": 0.1238,
+        "precision_std": 0.013,
+        "recall_mean": 0.1284,
+        "recall_std": 0.0134,
+        "f1_mean": 0.1261,
+        "f1_std": 0.0132,
+        "roc_auc_mean": 0.5158,
+        "roc_auc_std": 0.0075,
+        "pr_auc_mean": 0.1,
+        "pr_auc_std": 0.0021,
+        "oof_overall": {
+          "precision": 0.1238,
+          "recall": 0.1284,
+          "f1": 0.1261,
+          "roc_auc": 0.5158,
+          "pr_auc": 0.0998,
+          "confusion_matrix": {
+            "tn": 5941,
+            "fp": 637,
+            "fn": 611,
+            "tp": 90
+          }
+        },
+        "folds": [
+          {
+            "precision": 0.1103,
+            "recall": 0.1151,
+            "f1": 0.1127,
+            "roc_auc": 0.5085,
+            "pr_auc": 0.0972,
+            "confusion_matrix": {
+              "tn": 1187,
+              "fp": 129,
+              "fn": 123,
+              "tp": 16
+            },
+            "fold": 0,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0955
+          },
+          {
+            "precision": 0.1301,
+            "recall": 0.1348,
+            "f1": 0.1324,
+            "roc_auc": 0.5192,
+            "pr_auc": 0.1012,
+            "confusion_matrix": {
+              "tn": 1190,
+              "fp": 127,
+              "fn": 122,
+              "tp": 19
+            },
+            "fold": 1,
+            "val_images": 1458,
+            "val_patients": 422,
+            "val_positive_rate": 0.0967
+          },
+          {
+            "precision": 0.1096,
+            "recall": 0.1135,
+            "f1": 0.1115,
+            "roc_auc": 0.5073,
+            "pr_auc": 0.0982,
+            "confusion_matrix": {
+              "tn": 1186,
+              "fp": 130,
+              "fn": 125,
+              "tp": 16
+            },
+            "fold": 2,
+            "val_images": 1457,
+            "val_patients": 424,
+            "val_positive_rate": 0.0968
+          },
+          {
+            "precision": 0.1379,
+            "recall": 0.1439,
+            "f1": 0.1408,
+            "roc_auc": 0.5244,
+            "pr_auc": 0.1017,
+            "confusion_matrix": {
+              "tn": 1190,
+              "fp": 125,
+              "fn": 119,
+              "tp": 20
+            },
+            "fold": 3,
+            "val_images": 1454,
+            "val_patients": 420,
+            "val_positive_rate": 0.0956
+          },
+          {
+            "precision": 0.131,
+            "recall": 0.1348,
+            "f1": 0.1329,
+            "roc_auc": 0.5194,
+            "pr_auc": 0.1015,
+            "confusion_matrix": {
+              "tn": 1188,
+              "fp": 126,
+              "fn": 122,
+              "tp": 19
+            },
+            "fold": 4,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0969
+          }
+        ]
+      },
+      "held_out_test": {
+        "precision": 0.0455,
+        "recall": 0.0457,
+        "f1": 0.0456,
+        "roc_auc": 0.4717,
+        "pr_auc": 0.0939,
+        "confusion_matrix": {
+          "tn": 1475,
+          "fp": 168,
+          "fn": 167,
+          "tp": 8
+        }
+      }
+    },
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "cv_5fold": {
+        "precision_mean": 0.1253,
+        "precision_std": 0.0072,
+        "recall_mean": 0.6033,
+        "recall_std": 0.0618,
+        "f1_mean": 0.2072,
+        "f1_std": 0.0108,
+        "roc_auc_mean": 0.6004,
+        "roc_auc_std": 0.0227,
+        "pr_auc_mean": 0.1495,
+        "pr_auc_std": 0.0387,
+        "oof_overall": {
+          "precision": 0.1251,
+          "recall": 0.6034,
+          "f1": 0.2072,
+          "roc_auc": 0.5975,
+          "pr_auc": 0.1354,
+          "confusion_matrix": {
+            "tn": 3619,
+            "fp": 2959,
+            "fn": 278,
+            "tp": 423
+          }
+        },
+        "folds": [
+          {
+            "precision": 0.1246,
+            "recall": 0.5827,
+            "f1": 0.2053,
+            "roc_auc": 0.5676,
+            "pr_auc": 0.106,
+            "confusion_matrix": {
+              "tn": 747,
+              "fp": 569,
+              "fn": 58,
+              "tp": 81
+            },
+            "fold": 0,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0955
+          },
+          {
+            "precision": 0.131,
+            "recall": 0.7021,
+            "f1": 0.2207,
+            "roc_auc": 0.6195,
+            "pr_auc": 0.1986,
+            "confusion_matrix": {
+              "tn": 660,
+              "fp": 657,
+              "fn": 42,
+              "tp": 99
+            },
+            "fold": 1,
+            "val_images": 1458,
+            "val_patients": 422,
+            "val_positive_rate": 0.0967
+          },
+          {
+            "precision": 0.122,
+            "recall": 0.617,
+            "f1": 0.2037,
+            "roc_auc": 0.6242,
+            "pr_auc": 0.1803,
+            "confusion_matrix": {
+              "tn": 690,
+              "fp": 626,
+              "fn": 54,
+              "tp": 87
+            },
+            "fold": 2,
+            "val_images": 1457,
+            "val_patients": 424,
+            "val_positive_rate": 0.0968
+          },
+          {
+            "precision": 0.1154,
+            "recall": 0.5755,
+            "f1": 0.1923,
+            "roc_auc": 0.5945,
+            "pr_auc": 0.1378,
+            "confusion_matrix": {
+              "tn": 702,
+              "fp": 613,
+              "fn": 59,
+              "tp": 80
+            },
+            "fold": 3,
+            "val_images": 1454,
+            "val_patients": 420,
+            "val_positive_rate": 0.0956
+          },
+          {
+            "precision": 0.1333,
+            "recall": 0.539,
+            "f1": 0.2138,
+            "roc_auc": 0.5961,
+            "pr_auc": 0.1248,
+            "confusion_matrix": {
+              "tn": 820,
+              "fp": 494,
+              "fn": 65,
+              "tp": 76
+            },
+            "fold": 4,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0969
+          }
+        ]
+      },
+      "held_out_test": {
+        "precision": 0.1359,
+        "recall": 0.7029,
+        "f1": 0.2278,
+        "roc_auc": 0.6012,
+        "pr_auc": 0.1266,
+        "confusion_matrix": {
+          "tn": 861,
+          "fp": 782,
+          "fn": 52,
+          "tp": 123
+        }
+      }
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "cv_5fold": {
+        "precision_mean": 0.1521,
+        "precision_std": 0.0216,
+        "recall_mean": 0.4463,
+        "recall_std": 0.0689,
+        "f1_mean": 0.2266,
+        "f1_std": 0.0314,
+        "roc_auc_mean": 0.6324,
+        "roc_auc_std": 0.0346,
+        "pr_auc_mean": 0.1696,
+        "pr_auc_std": 0.0303,
+        "oof_overall": {
+          "precision": 0.1519,
+          "recall": 0.4465,
+          "f1": 0.2267,
+          "roc_auc": 0.6294,
+          "pr_auc": 0.1637,
+          "confusion_matrix": {
+            "tn": 4831,
+            "fp": 1747,
+            "fn": 388,
+            "tp": 313
+          }
+        },
+        "folds": [
+          {
+            "precision": 0.1366,
+            "recall": 0.4029,
+            "f1": 0.204,
+            "roc_auc": 0.6286,
+            "pr_auc": 0.1491,
+            "confusion_matrix": {
+              "tn": 962,
+              "fp": 354,
+              "fn": 83,
+              "tp": 56
+            },
+            "fold": 0,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0955
+          },
+          {
+            "precision": 0.1576,
+            "recall": 0.5319,
+            "f1": 0.2431,
+            "roc_auc": 0.6245,
+            "pr_auc": 0.1803,
+            "confusion_matrix": {
+              "tn": 916,
+              "fp": 401,
+              "fn": 66,
+              "tp": 75
+            },
+            "fold": 1,
+            "val_images": 1458,
+            "val_patients": 422,
+            "val_positive_rate": 0.0967
+          },
+          {
+            "precision": 0.1859,
+            "recall": 0.5035,
+            "f1": 0.2715,
+            "roc_auc": 0.6868,
+            "pr_auc": 0.2181,
+            "confusion_matrix": {
+              "tn": 1005,
+              "fp": 311,
+              "fn": 70,
+              "tp": 71
+            },
+            "fold": 2,
+            "val_images": 1457,
+            "val_patients": 424,
+            "val_positive_rate": 0.0968
+          },
+          {
+            "precision": 0.1494,
+            "recall": 0.4245,
+            "f1": 0.221,
+            "roc_auc": 0.6316,
+            "pr_auc": 0.1549,
+            "confusion_matrix": {
+              "tn": 979,
+              "fp": 336,
+              "fn": 80,
+              "tp": 59
+            },
+            "fold": 3,
+            "val_images": 1454,
+            "val_patients": 420,
+            "val_positive_rate": 0.0956
+          },
+          {
+            "precision": 0.131,
+            "recall": 0.3688,
+            "f1": 0.1933,
+            "roc_auc": 0.5907,
+            "pr_auc": 0.1455,
+            "confusion_matrix": {
+              "tn": 969,
+              "fp": 345,
+              "fn": 89,
+              "tp": 52
+            },
+            "fold": 4,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0969
+          }
+        ]
+      },
+      "held_out_test": {
+        "precision": 0.1388,
+        "recall": 0.3943,
+        "f1": 0.2054,
+        "roc_auc": 0.5665,
+        "pr_auc": 0.1485,
+        "confusion_matrix": {
+          "tn": 1215,
+          "fp": 428,
+          "fn": 106,
+          "tp": 69
+        }
+      }
+    },
+    "gradient_boosting": {
+      "display_name": "Gradient Boosting",
+      "cv_5fold": {
+        "precision_mean": 0.1494,
+        "precision_std": 0.0216,
+        "recall_mean": 0.4907,
+        "recall_std": 0.0849,
+        "f1_mean": 0.2285,
+        "f1_std": 0.0322,
+        "roc_auc_mean": 0.6257,
+        "roc_auc_std": 0.0325,
+        "pr_auc_mean": 0.1647,
+        "pr_auc_std": 0.0312,
+        "oof_overall": {
+          "precision": 0.1492,
+          "recall": 0.4907,
+          "f1": 0.2288,
+          "roc_auc": 0.6219,
+          "pr_auc": 0.1549,
+          "confusion_matrix": {
+            "tn": 4616,
+            "fp": 1962,
+            "fn": 357,
+            "tp": 344
+          }
+        },
+        "folds": [
+          {
+            "precision": 0.1526,
+            "recall": 0.5324,
+            "f1": 0.2372,
+            "roc_auc": 0.6303,
+            "pr_auc": 0.1537,
+            "confusion_matrix": {
+              "tn": 905,
+              "fp": 411,
+              "fn": 65,
+              "tp": 74
+            },
+            "fold": 0,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0955
+          },
+          {
+            "precision": 0.1452,
+            "recall": 0.5745,
+            "f1": 0.2318,
+            "roc_auc": 0.6224,
+            "pr_auc": 0.1949,
+            "confusion_matrix": {
+              "tn": 840,
+              "fp": 477,
+              "fn": 60,
+              "tp": 81
+            },
+            "fold": 1,
+            "val_images": 1458,
+            "val_patients": 422,
+            "val_positive_rate": 0.0967
+          },
+          {
+            "precision": 0.1847,
+            "recall": 0.5461,
+            "f1": 0.276,
+            "roc_auc": 0.6779,
+            "pr_auc": 0.1996,
+            "confusion_matrix": {
+              "tn": 976,
+              "fp": 340,
+              "fn": 64,
+              "tp": 77
+            },
+            "fold": 2,
+            "val_images": 1457,
+            "val_patients": 424,
+            "val_positive_rate": 0.0968
+          },
+          {
+            "precision": 0.1352,
+            "recall": 0.4173,
+            "f1": 0.2042,
+            "roc_auc": 0.6042,
+            "pr_auc": 0.1468,
+            "confusion_matrix": {
+              "tn": 944,
+              "fp": 371,
+              "fn": 81,
+              "tp": 58
+            },
+            "fold": 3,
+            "val_images": 1454,
+            "val_patients": 420,
+            "val_positive_rate": 0.0956
+          },
+          {
+            "precision": 0.1295,
+            "recall": 0.383,
+            "f1": 0.1935,
+            "roc_auc": 0.5938,
+            "pr_auc": 0.1285,
+            "confusion_matrix": {
+              "tn": 951,
+              "fp": 363,
+              "fn": 87,
+              "tp": 54
+            },
+            "fold": 4,
+            "val_images": 1455,
+            "val_patients": 421,
+            "val_positive_rate": 0.0969
+          }
+        ]
+      },
+      "held_out_test": {
+        "precision": 0.1359,
+        "recall": 0.4171,
+        "f1": 0.2051,
+        "roc_auc": 0.5833,
+        "pr_auc": 0.1465,
+        "confusion_matrix": {
+          "tn": 1179,
+          "fp": 464,
+          "fn": 102,
+          "tp": 73
+        }
+      }
+    }
+  },
+  "saved_models": {
+    "dummy_classifier": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\dummy_classifier.joblib",
+    "logistic_regression": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\logistic_regression.joblib",
+    "random_forest": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\random_forest.joblib",
+    "gradient_boosting": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\gradient_boosting.joblib"
+  }
+}

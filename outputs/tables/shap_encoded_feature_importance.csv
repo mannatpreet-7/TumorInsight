@@ -1,0 +1,10 @@
+encoded_feature,display_name,original_feature,mean_abs_shap,importance_share_pct,mean_signed_shap,std_shap
+num__age_years,age_years,age_years,0.118932,43.62,-0.089843,0.104182
+cat__mammography_type_C-view,mammography_type = C-view,mammography_type,0.04222,15.49,-0.015715,0.053437
+cat__mammography_type_2D-Mammo,mammography_type = 2D-Mammo,mammography_type,0.038458,14.11,-0.014458,0.048964
+cat__breast_density_not_dense,breast_density = not_dense,breast_density,0.022335,8.19,0.002556,0.028711
+cat__breast_density_dense,breast_density = dense,breast_density,0.021817,8.0,0.002366,0.027848
+cat__laterality_R,laterality = R,laterality,0.013197,4.84,-0.001741,0.017197
+cat__laterality_L,laterality = L,laterality,0.012226,4.48,-0.001633,0.015752
+cat__mammography_view_CC,mammography_view = CC,mammography_view,0.001763,0.65,-0.000892,0.002076
+cat__mammography_view_MLO,mammography_view = MLO,mammography_view,0.001692,0.62,-0.000817,0.002028

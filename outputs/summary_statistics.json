@@ -1,0 +1,184 @@
+{
+  "aggregation_rules": {
+    "unit_of_analysis": {
+      "image_level": "Each row represents a single mammography view (sample_id).",
+      "patient_level": "Records grouped by patient_id; multi-view conflicts are preserved explicitly."
+    },
+    "age_years": "Verified unique per patient_id; aggregated via first() without loss.",
+    "cancer_label": "Patient-level binary status uses worst-case any_positive (1 if any image has is_cancer == 1, else 0). A separate 3-class status preserves discordant/unilateral-mixed patients: not_cancer_only, discordant_mixed, cancer_only.",
+    "breast_density": "Patient-level density preserves conflicting observations explicitly as a 3-class field: not_dense_only, dense_only, conflicting_mixed (when both dense and not_dense appear for a patient).",
+    "birads_category": "Patient-level BI-RADS uses max(birads_category) across all images for a patient, reflecting the highest-suspicion or known-malignancy assessment (BI-RADS 0 remains 0 only when all views are 0). Multi-BI-RADS patient discordance is tracked separately.",
+    "laterality": "Patient-level imaging coverage is categorized as L_only, R_only, or bilateral_L_R. Cancer involvement laterality among cancer patients is summarized separately over positive rows.",
+    "missingness": "Image-level missingness counts null values per column; patient-level missingness reports patients with at least one missing value and patients missing all values for sparse fields."
+  },
+  "image_level": {
+    "total_images": 9097,
+    "age_years": {
+      "count": 9097,
+      "mean": 49.56,
+      "std": 10.25,
+      "min": 21.0,
+      "q25": 42.0,
+      "median": 48.0,
+      "q75": 56.0,
+      "max": 89.0
+    },
+    "breast_density_counts": {
+      "not_dense": 5601,
+      "dense": 3496
+    },
+    "cancer_label_counts": {
+      "not_cancer": 8221,
+      "cancer": 876
+    },
+    "cancer_rate_pct": 9.63,
+    "birads_counts": {
+      "0": 30,
+      "1": 3694,
+      "2": 3864,
+      "3": 542,
+      "4": 227,
+      "5": 322,
+      "6": 418
+    },
+    "birads_cancer_rate_pct": {
+      "0": 26.67,
+      "1": 0.0,
+      "2": 0.05,
+      "3": 0.0,
+      "4": 55.51,
+      "5": 100.0,
+      "6": 100.0
+    },
+    "laterality_counts": {
+      "R": 4566,
+      "L": 4531
+    },
+    "laterality_cancer_rate_pct": {
+      "L": 10.11,
+      "R": 9.15
+    },
+    "mammography_type_counts": {
+      "2D-Mammo": 5996,
+      "C-view": 3101
+    },
+    "mammography_view_counts": {
+      "CC": 4561,
+      "MLO": 4536
+    },
+    "density_cancer_rate_pct": {
+      "dense": 11.27,
+      "not_dense": 8.61
+    },
+    "missing_columns": {
+      "icd11_code": {
+        "missing_count": 8281,
+        "missing_pct": 91.03
+      },
+      "ground_truth_report": {
+        "missing_count": 3,
+        "missing_pct": 0.033
+      }
+    },
+    "icd11_present_by_cancer_label": {
+      "False": {
+        "cancer": 88,
+        "not_cancer": 8193
+      },
+      "True": {
+        "cancer": 788,
+        "not_cancer": 28
+      }
+    }
+  },
+  "patient_level": {
+    "total_patients": 2636,
+    "images_per_patient": {
+      "count": 2636,
+      "mean": 3.45,
+      "std": 0.96,
+      "min": 1.0,
+      "q25": 2.0,
+      "median": 4.0,
+      "q75": 4.0,
+      "max": 9.0
+    },
+    "age_years": {
+      "count": 2636,
+      "mean": 49.89,
+      "std": 10.34,
+      "min": 21.0,
+      "q25": 42.0,
+      "median": 49.0,
+      "q75": 56.0,
+      "max": 89.0
+    },
+    "age_by_cancer_any": {
+      "cancer": {
+        "count": 316,
+        "mean": 50.44,
+        "std": 12.61,
+        "min": 21.0,
+        "q25": 40.0,
+        "median": 50.0,
+        "q75": 60.0,
+        "max": 82.0
+      },
+      "not_cancer": {
+        "count": 2320,
+        "mean": 49.81,
+        "std": 9.99,
+        "min": 25.0,
+        "q25": 42.0,
+        "median": 49.0,
+        "q75": 56.0,
+        "max": 89.0
+      }
+    },
+    "density_status_3class_counts": {
+      "not_dense_only": 1670,
+      "dense_only": 956,
+      "conflicting_mixed": 10
+    },
+    "density_cancer_rate_pct": {
+      "conflicting_mixed": 10.0,
+      "dense_only": 14.75,
+      "not_dense_only": 10.42
+    },
+    "cancer_status_3class_counts": {
+      "not_cancer_only": 2320,
+      "discordant_mixed": 168,
+      "cancer_only": 148
+    },
+    "cancer_any_counts": {
+      "not_cancer": 2320,
+      "cancer": 316
+    },
+    "cancer_any_rate_pct": 11.99,
+    "birads_max_counts": {
+      "0": 5,
+      "1": 874,
+      "2": 1226,
+      "3": 179,
+      "4": 94,
+      "5": 120,
+      "6": 138
+    },
+    "patients_with_multiple_birads": 622,
+    "laterality_coverage_counts": {
+      "bilateral_L_R": 1855,
+      "R_only": 401,
+      "L_only": 380
+    },
+    "cancer_patients_involved_laterality": {
+      "L_only": 113,
+      "bilateral_L_R": 112,
+      "R_only": 91
+    },
+    "missingness": {
+      "patients_missing_all_icd11": 2358,
+      "patients_with_any_icd11": 278,
+      "patients_with_any_missing_report": 2
+    }
+  }
+}

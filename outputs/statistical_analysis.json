@@ -1,0 +1,573 @@
+{
+  "documentation": {
+    "unit_of_analysis": "All inferential tests are conducted strictly at the patient level (n = 2,636 unique patient_id) rather than the image level (n = 9,097 views) to satisfy observation independence and prevent within-patient clustering inflation.",
+    "aggregation_rules": {
+      "age_years": "Verified unique per patient_id (0 intra-patient conflicts); aggregated via first().",
+      "cancer_status": "Worst-case any-positive rule: is_cancer_any = 1 if any view for the patient is labeled cancer (n = 316), else 0 (n = 2,320). Preserves 168 discordant/unilateral-mixed patients as positive at patient level.",
+      "breast_density": "3-class status (not_dense_only, dense_only, conflicting_mixed) derived from all views per patient."
+    },
+    "mixed_density_handling": {
+      "conflicting_patient_count": 10,
+      "strategy": "Ten patients exhibit both 'dense' and 'not_dense' labels across views. Primary binary comparisons exclude these 10 ambiguous patients (consistent-density complete-case cohort, n = 2,626). Three sensitivity analyses test robustness on the full cohort (n = 2,636): (A) 3-class contingency table, (B) any-dense conservative reassignment (conflicting -> dense), and (C) not-dense reassignment (conflicting -> not_dense)."
+    },
+    "assumptions": {
+      "chi_square": "Requires independent observations (satisfied at patient level) and expected cell counts >= 5 in at least 80% of cells with no zero cells. Minimum expected count is recorded per test, and Fisher's exact test is also computed for 2x2 tables as a small-cell cross-check.",
+      "mann_whitney_u": "Non-parametric rank-based comparison chosen instead of Student's t-test because age_years exhibits right skewness and non-normality (verified via D'Agostino-Pearson & Shapiro-Wilk tests).",
+      "confidence_intervals": "2x2 odds ratios and relative risks use Woolf / log-scale asymptotic 95% CIs (with Haldane-Anscombe 0.5 correction only if any cell is 0). Effect sizes (Cramer's V, rank-biserial r, median difference) use percentile 95% bootstrap CIs (2,000 resamples, seed=42).",
+      "multiple_testing": "Holm-Bonferroni (FWER control) and Benjamini-Hochberg (FDR control) adjustments are applied across the full family of patient-level hypothesis tests at alpha = 0.05."
+    }
+  },
+  "cohort_summary": {
+    "total_patients": 2636,
+    "consistent_density_patients": 2626,
+    "conflicting_density_patients": 10,
+    "cancer_any_patients": 316,
+    "discordant_cancer_patients": 168,
+    "not_cancer_only_patients": 2320
+  },
+  "normality_diagnostics": {
+    "all_patients": {
+      "n": 2636,
+      "skewness": 0.5207,
+      "kurtosis_excess": -0.0119,
+      "shapiro_wilk_stat": 0.979,
+      "shapiro_wilk_p": 2.6309440748817796e-19,
+      "dagostino_pearson_k2": 106.4581,
+      "dagostino_pearson_p": 7.636757035882772e-24
+    },
+    "cancer_patients": {
+      "n": 316,
+      "skewness": 0.2601,
+      "kurtosis_excess": -0.6636,
+      "shapiro_wilk_stat": 0.9823,
+      "shapiro_wilk_p": 0.0006274913908059929,
+      "dagostino_pearson_k2": 15.8987,
+      "dagostino_pearson_p": 0.0003528955047213779
+    },
+    "not_cancer_patients": {
+      "n": 2320,
+      "skewness": 0.5716,
+      "kurtosis_excess": 0.0879,
+      "shapiro_wilk_stat": 0.9759,
+      "shapiro_wilk_p": 2.431868904473881e-19,
+      "dagostino_pearson_k2": 111.4934,
+      "dagostino_pearson_p": 6.158936282144234e-25
+    },
+    "dense_only_patients": {
+      "n": 956,
+      "skewness": 0.8635,
+      "kurtosis_excess": 1.7342,
+      "shapiro_wilk_stat": 0.9551,
+      "shapiro_wilk_p": 1.5942692021620826e-16,
+      "dagostino_pearson_k2": 132.5869,
+      "dagostino_pearson_p": 1.6185514127754052e-29
+    },
+    "not_dense_only_patients": {
+      "n": 1670,
+      "skewness": 0.312,
+      "kurtosis_excess": -0.2603,
+      "shapiro_wilk_stat": 0.9901,
+      "shapiro_wilk_p": 2.9544134573295256e-09,
+      "dagostino_pearson_k2": 31.9937,
+      "dagostino_pearson_p": 1.128915194436782e-07
+    }
+  },
+  "hypothesis_tests": [
+    {
+      "test_id": "density_vs_cancer_consistent",
+      "test_type": "Chi-Square",
+      "description": "Primary: Consistent breast density (dense_only vs not_dense_only) vs patient cancer status (n=2,626)",
+      "n_patients": 2626,
+      "statistic_name": "chi2",
+      "statistic": 10.7967,
+      "dof": 1,
+      "p_value_raw": 0.0010167889999828045,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.0641,
+      "effect_size_ci_95": [
+        0.0254,
+        0.1012
+      ],
+      "min_expected_cell_count": 114.68,
+      "cells_expected_lt_5": 0,
+      "assumption_met_expected_ge_5": true,
+      "contingency_table": {
+        "dense_only": {
+          "0": 815,
+          "1": 141
+        },
+        "not_dense_only": {
+          "0": 1496,
+          "1": 174
+        }
+      },
+      "fisher_exact_p": 0.00116303249500596,
+      "fisher_exact_or": 1.4875,
+      "odds_ratio": 1.4875,
+      "or_ci_95": [
+        1.1725,
+        1.887
+      ],
+      "relative_risk": 1.4156,
+      "rr_ci_95": [
+        1.1504,
+        1.7418
+      ],
+      "risk_difference_pct": 4.33,
+      "rd_ci_95_pct": [
+        1.65,
+        7.01
+      ],
+      "p_value_holm": 0.005964446268092426,
+      "p_value_bh_fdr": 0.001670202042246362,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "density_3class_vs_cancer",
+      "test_type": "Chi-Square",
+      "description": "Sensitivity A: 3-class density (incl. conflicting_mixed) vs patient cancer status (n=2,636)",
+      "n_patients": 2636,
+      "statistic_name": "chi2",
+      "statistic": 10.8402,
+      "dof": 2,
+      "p_value_raw": 0.004426646419219554,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.0641,
+      "effect_size_ci_95": [
+        0.0305,
+        0.1058
+      ],
+      "min_expected_cell_count": 1.2,
+      "cells_expected_lt_5": 1,
+      "assumption_met_expected_ge_5": false,
+      "contingency_table": {
+        "conflicting_mixed": {
+          "0": 9,
+          "1": 1
+        },
+        "dense_only": {
+          "0": 815,
+          "1": 141
+        },
+        "not_dense_only": {
+          "0": 1496,
+          "1": 174
+        }
+      },
+      "p_value_holm": 0.013279939257658663,
+      "p_value_bh_fdr": 0.0056914025389965695,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "density_any_dense_vs_cancer",
+      "test_type": "Chi-Square",
+      "description": "Sensitivity B: Any-dense (conflicting -> dense) vs not_dense_only vs patient cancer status (n=2,636)",
+      "n_patients": 2636,
+      "statistic_name": "chi2",
+      "statistic": 10.6287,
+      "dof": 1,
+      "p_value_raw": 0.0011134680281642414,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.0635,
+      "effect_size_ci_95": [
+        0.0237,
+        0.1032
+      ],
+      "min_expected_cell_count": 115.8,
+      "cells_expected_lt_5": 0,
+      "assumption_met_expected_ge_5": true,
+      "contingency_table": {
+        "any_dense": {
+          "0": 824,
+          "1": 142
+        },
+        "not_dense_only": {
+          "0": 1496,
+          "1": 174
+        }
+      },
+      "fisher_exact_p": 0.0014724932332514729,
+      "fisher_exact_or": 1.4816,
+      "odds_ratio": 1.4816,
+      "or_ci_95": [
+        1.1685,
+        1.8787
+      ],
+      "relative_risk": 1.4108,
+      "rr_ci_95": [
+        1.147,
+        1.7353
+      ],
+      "risk_difference_pct": 4.28,
+      "rd_ci_95_pct": [
+        1.61,
+        6.95
+      ],
+      "p_value_holm": 0.005964446268092426,
+      "p_value_bh_fdr": 0.001670202042246362,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "density_strict_dense_vs_cancer",
+      "test_type": "Chi-Square",
+      "description": "Sensitivity C: Strict dense_only vs not_dense_or_mixed vs patient cancer status (n=2,636)",
+      "n_patients": 2636,
+      "statistic_name": "chi2",
+      "statistic": 10.8386,
+      "dof": 1,
+      "p_value_raw": 0.0009940743780154043,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.0641,
+      "effect_size_ci_95": [
+        0.0242,
+        0.1046
+      ],
+      "min_expected_cell_count": 114.6,
+      "cells_expected_lt_5": 0,
+      "assumption_met_expected_ge_5": true,
+      "contingency_table": {
+        "dense_only": {
+          "0": 815,
+          "1": 141
+        },
+        "not_dense_or_mixed": {
+          "0": 1505,
+          "1": 175
+        }
+      },
+      "fisher_exact_p": 0.0011679994777284532,
+      "fisher_exact_or": 1.4879,
+      "odds_ratio": 1.4879,
+      "or_ci_95": [
+        1.1732,
+        1.8869
+      ],
+      "relative_risk": 1.4159,
+      "rr_ci_95": [
+        1.151,
+        1.7417
+      ],
+      "risk_difference_pct": 4.33,
+      "rd_ci_95_pct": [
+        1.65,
+        7.01
+      ],
+      "p_value_holm": 0.005964446268092426,
+      "p_value_bh_fdr": 0.001670202042246362,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "age_vs_cancer_mwu",
+      "test_type": "Mann-Whitney U",
+      "description": "Primary: Patient age (years) by cancer status (any-positive vs not_cancer_only, n=2,636)",
+      "n_patients": 2636,
+      "group1": {
+        "label": "1",
+        "n": 316,
+        "median": 50.0,
+        "q25": 40.0,
+        "q75": 60.0,
+        "mean": 50.44,
+        "std": 12.61
+      },
+      "group0": {
+        "label": "0",
+        "n": 2320,
+        "median": 49.0,
+        "q25": 42.0,
+        "q75": 56.0,
+        "mean": 49.81,
+        "std": 9.99
+      },
+      "statistic_name": "U",
+      "statistic": 372949.0,
+      "dof": null,
+      "p_value_raw": 0.6145613431147836,
+      "effect_size_name": "Rank-biserial r",
+      "effect_size": 0.0174,
+      "effect_size_ci_95": [
+        -0.0636,
+        0.094
+      ],
+      "cles_p_superiority": 0.5087,
+      "median_difference": 1.0,
+      "median_difference_ci_95": [
+        -1.5,
+        3.0
+      ],
+      "mean_difference": 0.62,
+      "p_value_holm": 0.6145613431147836,
+      "p_value_bh_fdr": 0.6145613431147836,
+      "significant_raw_0_05": false,
+      "significant_holm_0_05": false,
+      "significant_bh_fdr_0_05": false
+    },
+    {
+      "test_id": "age_bracket_vs_cancer",
+      "test_type": "Chi-Square",
+      "description": "Patient age decade brackets ([20,30) to [70,90)) vs patient cancer status (n=2,636)",
+      "n_patients": 2636,
+      "statistic_name": "chi2",
+      "statistic": 50.8639,
+      "dof": 5,
+      "p_value_raw": 9.222348248638703e-10,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.1389,
+      "effect_size_ci_95": [
+        0.1027,
+        0.1921
+      ],
+      "min_expected_cell_count": 2.16,
+      "cells_expected_lt_5": 1,
+      "assumption_met_expected_ge_5": false,
+      "contingency_table": {
+        "[20, 30)": {
+          "0": 11,
+          "1": 7
+        },
+        "[30, 40)": {
+          "0": 302,
+          "1": 62
+        },
+        "[40, 50)": {
+          "0": 946,
+          "1": 87
+        },
+        "[50, 60)": {
+          "0": 658,
+          "1": 78
+        },
+        "[60, 70)": {
+          "0": 306,
+          "1": 54
+        },
+        "[70, 90)": {
+          "0": 97,
+          "1": 28
+        }
+      },
+      "p_value_holm": 6.455643774047092e-09,
+      "p_value_bh_fdr": 2.766704474591611e-09,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "age_ge_50_vs_cancer",
+      "test_type": "Chi-Square",
+      "description": "Age threshold (age >= 50 vs < 50) vs patient cancer status (n=2,636)",
+      "n_patients": 2636,
+      "statistic_name": "chi2",
+      "statistic": 2.6858,
+      "dof": 1,
+      "p_value_raw": 0.10124874833530698,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.0319,
+      "effect_size_ci_95": [
+        0.0019,
+        0.0686
+      ],
+      "min_expected_cell_count": 146.37,
+      "cells_expected_lt_5": 0,
+      "assumption_met_expected_ge_5": true,
+      "contingency_table": {
+        "age_ge_50": {
+          "0": 1061,
+          "1": 160
+        },
+        "age_lt_50": {
+          "0": 1259,
+          "1": 156
+        }
+      },
+      "fisher_exact_p": 0.10472388365468918,
+      "fisher_exact_or": 1.217,
+      "odds_ratio": 1.217,
+      "or_ci_95": [
+        0.962,
+        1.5397
+      ],
+      "relative_risk": 1.1886,
+      "rr_ci_95": [
+        0.9665,
+        1.4617
+      ],
+      "risk_difference_pct": 2.08,
+      "rd_ci_95_pct": [
+        -0.42,
+        4.58
+      ],
+      "p_value_holm": 0.20249749667061395,
+      "p_value_bh_fdr": 0.11390484187722034,
+      "significant_raw_0_05": false,
+      "significant_holm_0_05": false,
+      "significant_bh_fdr_0_05": false
+    },
+    {
+      "test_id": "age_vs_density_consistent_mwu",
+      "test_type": "Mann-Whitney U",
+      "description": "Primary: Patient age (years) by consistent breast density (dense_only vs not_dense_only, n=2,626)",
+      "n_patients": 2626,
+      "group1": {
+        "label": "dense_only",
+        "n": 956,
+        "median": 44.0,
+        "q25": 40.0,
+        "q75": 49.0,
+        "mean": 45.11,
+        "std": 8.32
+      },
+      "group0": {
+        "label": "not_dense_only",
+        "n": 1670,
+        "median": 52.0,
+        "q25": 45.0,
+        "q75": 60.0,
+        "mean": 52.59,
+        "std": 10.37
+      },
+      "statistic_name": "U",
+      "statistic": 450766.5,
+      "dof": null,
+      "p_value_raw": 3.416260552944383e-77,
+      "effect_size_name": "Rank-biserial r",
+      "effect_size": -0.4353,
+      "effect_size_ci_95": [
+        -0.4745,
+        -0.3954
+      ],
+      "cles_p_superiority": 0.2823,
+      "median_difference": -8.0,
+      "median_difference_ci_95": [
+        -9.0,
+        -7.0
+      ],
+      "mean_difference": -7.48,
+      "p_value_holm": 3.074634497649945e-76,
+      "p_value_bh_fdr": 3.074634497649945e-76,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    },
+    {
+      "test_id": "age_lt_50_vs_density_consistent",
+      "test_type": "Chi-Square",
+      "description": "Age < 50 vs >= 50 vs consistent breast density (dense_only, n=2,626)",
+      "n_patients": 2626,
+      "statistic_name": "chi2",
+      "statistic": 315.359,
+      "dof": 1,
+      "p_value_raw": 1.4853898027343457e-70,
+      "effect_size_name": "Cramer's V",
+      "effect_size": 0.3465,
+      "effect_size_ci_95": [
+        0.3117,
+        0.3824
+      ],
+      "min_expected_cell_count": 442.32,
+      "cells_expected_lt_5": 0,
+      "assumption_met_expected_ge_5": true,
+      "contingency_table": {
+        "age_ge_50": {
+          "dense_only": 224,
+          "not_dense_only": 991
+        },
+        "age_lt_50": {
+          "dense_only": 732,
+          "not_dense_only": 679
+        }
+      },
+      "fisher_exact_p": 3.071876247678374e-73,
+      "fisher_exact_or": 4.7694,
+      "odds_ratio": 4.7694,
+      "or_ci_95": [
+        3.989,
+        5.7026
+      ],
+      "relative_risk": 2.8139,
+      "rr_ci_95": [
+        2.4746,
+        3.1998
+      ],
+      "risk_difference_pct": 33.44,
+      "rd_ci_95_pct": [
+        30.04,
+        36.84
+      ],
+      "p_value_holm": 1.1883118421874766e-69,
+      "p_value_bh_fdr": 6.684254112304556e-70,
+      "significant_raw_0_05": true,
+      "significant_holm_0_05": true,
+      "significant_bh_fdr_0_05": true
+    }
+  ],
+  "age_stratified_density_cancer": {
+    "cohort_n": 2626,
+    "stratification_variable": "age_ge_50 (<50 vs >=50 years)",
+    "strata": {
+      "age_lt_50": {
+        "odds_ratio": 2.2011,
+        "or_ci_95": [
+          1.5422,
+          3.1415
+        ],
+        "relative_risk": 2.0256,
+        "rr_ci_95": [
+          1.4686,
+          2.7938
+        ],
+        "risk_difference_pct": 7.4,
+        "rd_ci_95_pct": [
+          4.19,
+          10.62
+        ],
+        "n_patients": 1411,
+        "counts": {
+          "dense_cancer": 107,
+          "dense_not_cancer": 625,
+          "not_dense_cancer": 49,
+          "not_dense_not_cancer": 630
+        }
+      },
+      "age_ge_50": {
+        "odds_ratio": 1.2397,
+        "or_ci_95": [
+          0.8225,
+          1.8687
+        ],
+        "relative_risk": 1.2034,
+        "rr_ci_95": [
+          0.8478,
+          1.7081
+        ],
+        "risk_difference_pct": 2.57,
+        "rd_ci_95_pct": [
+          -2.57,
+          7.7
+        ],
+        "n_patients": 1215,
+        "counts": {
+          "dense_cancer": 34,
+          "dense_not_cancer": 190,
+          "not_dense_cancer": 125,
+          "not_dense_not_cancer": 866
+        }
+      }
+    },
+    "cmh_adjusted_or": 1.7456,
+    "cmh_or_ci_95": [
+      1.3428,
+      2.2692
+    ],
+    "cmh_chi2": 17.0563,
+    "cmh_p_value": 3.628685247471435e-05
+  }
+}
