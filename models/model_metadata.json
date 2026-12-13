@@ -1,0 +1,37 @@
+{
+  "features_used": [
+    "age_years",
+    "breast_density",
+    "laterality",
+    "mammography_type",
+    "mammography_view"
+  ],
+  "numeric_features": [
+    "age_years"
+  ],
+  "categorical_features": [
+    "breast_density",
+    "laterality",
+    "mammography_type",
+    "mammography_view"
+  ],
+  "target": "is_cancer",
+  "group_column": "patient_id",
+  "split_summary": {
+    "train_images": 7279,
+    "train_patients": 2108,
+    "train_positive_images": 701,
+    "train_positive_rate": 0.0963,
+    "test_images": 1818,
+    "test_patients": 528,
+    "test_positive_images": 175,
+    "test_positive_rate": 0.0963,
+    "patient_overlap_count": 0
+  },
+  "saved_models": {
+    "dummy_classifier": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\dummy_classifier.joblib",
+    "logistic_regression": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\logistic_regression.joblib",
+    "random_forest": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\random_forest.joblib",
+    "gradient_boosting": "C:\\Users\\hp\\Downloads\\TumorInsight\\models\\gradient_boosting.joblib"
+  }
+}

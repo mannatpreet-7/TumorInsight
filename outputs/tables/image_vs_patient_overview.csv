@@ -1,0 +1,14 @@
+level,metric,value
+image_level,total_records,9097
+image_level,cancer_records,876
+image_level,not_cancer_records,8221
+image_level,dense_records,3496
+image_level,not_dense_records,5601
+patient_level,total_patients,2636
+patient_level,cancer_any_patients,316
+patient_level,cancer_discordant_patients,168
+patient_level,cancer_only_patients,148
+patient_level,not_cancer_only_patients,2320
+patient_level,dense_only_patients,956
+patient_level,not_dense_only_patients,1670
+patient_level,density_conflicting_patients,10

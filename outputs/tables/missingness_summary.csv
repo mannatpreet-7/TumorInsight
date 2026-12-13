@@ -1,0 +1,16 @@
+column,missing_count,missing_pct
+sample_id,0,0.0
+sample_type_id,0,0.0
+patient_id,0,0.0
+age_years,0,0.0
+breast_density,0,0.0
+laterality,0,0.0
+mammography_type,0,0.0
+mammography_view,0,0.0
+birads_category,0,0.0
+cancer_label,0,0.0
+icd11_code,8281,91.03
+ground_truth_report,3,0.033
+is_cancer,0,0.0
+has_icd11_code,0,0.0
+has_ground_truth_report,0,0.0

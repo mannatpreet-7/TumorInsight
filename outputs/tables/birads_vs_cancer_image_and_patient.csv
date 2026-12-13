@@ -1,0 +1,8 @@
+birads_category,image_not_cancer,image_cancer,image_total,patient_not_cancer,patient_cancer,patient_total,image_cancer_pct,patient_cancer_pct
+0,22,8,30,4,1,5,26.67,20.0
+1,3694,0,3694,873,1,874,0.0,0.11
+2,3862,2,3864,1225,1,1226,0.05,0.08
+3,542,0,542,179,0,179,0.0,0.0
+4,101,126,227,39,55,94,55.51,58.51
+5,0,322,322,0,120,120,100.0,100.0
+6,0,418,418,0,138,138,100.0,100.0
