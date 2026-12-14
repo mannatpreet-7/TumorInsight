@@ -28,6 +28,7 @@ TumorInsight/
 ├── src/
 │   ├── preprocess.py         # Schema validation, standardization, missing-value & conflict preservation
 │   ├── eda.py                # Dual-level (image & patient) EDA, figures, tables & summary JSON
+│   ├── patient.py            # Lightweight conflict-preserving image→patient aggregation (shared with app)
 │   └── train.py              # Leakage-free, patient-grouped ML training & evaluation pipeline
 ├── models/                   # Saved .joblib pipelines & model_metadata.json (excluded from Git)
 ├── outputs/
@@ -37,7 +38,8 @@ TumorInsight/
 │   ├── summary_statistics.json
 │   └── model_evaluation_summary.json
 ├── notebooks/                # Exploratory research notebooks
-├── app.py                    # Interactive 5-section Streamlit research dashboard
+├── app.py                    # Editorial 5-section Streamlit research platform
+├── .streamlit/config.toml    # Light theme tokens (ivory/burgundy/teal) and editorial fonts
 ├── requirements.txt          # Pinned Python dependencies
 └── .gitignore                # Exclusions for patient data, reports, models, and secrets
 ```
@@ -47,7 +49,26 @@ TumorInsight/
 1. **`src/preprocess.py`** loads `data/raw/imdb_metadata.csv`, standardizes cancer labels (`Not cancer` → `not_cancer`; `cancer`/`Cancer` → `cancer`) and breast density (`non_dense` → `not_dense`), parses numeric `age_years`, converts explicit missing tokens (`"N/A"`, `"NA"`) to nulls with presence flags, validates all core columns (`0` invalid rows dropped, `0` exact duplicates), and writes `data/processed/imdb_cleaned.csv`.
 2. **`src/eda.py`** computes image-level (`n = 9,097`) and patient-level (`n = 2,636`) statistics and charts under `outputs/`, preserving intra-patient conflicts (`168` discordant cancer-label patients; `10` conflicting breast-density patients).
 3. **`src/train.py`** benchmarks `DummyClassifier (Stratified)`, `Logistic Regression`, `Random Forest`, and `Gradient Boosting` with strict leakage guards and saves models to `models/` and evaluation summaries to `outputs/`.
-4. **`app.py`** renders the 5-section dashboard (**Overview**, **Patient Analytics**, **Clinical Analytics**, **Model Performance**, **Research Insights**) using cleaned data, EDA outputs, and locked evaluation artifacts without live retraining. If required local data or artifacts are absent, `app.py` and the `src/` scripts display clear setup instructions.
+4. **`app.py`** renders the 5-section research platform (**Overview**, **Patient Analytics**, **Clinical Analytics**, **Model Performance**, **Research Insights**) using cleaned data, EDA outputs, and locked evaluation artifacts without live retraining. The app imports the lightweight `src/patient.py` aggregator so cold starts avoid the plotting stack. If required local data or artifacts are absent, `app.py` and the `src/` scripts display clear setup instructions.
+
+---
+
+## Interface & Design System
+
+The interface is an editorial, research-first design rather than a generic dashboard:
+
+- **Palette & type:** warm ivory surfaces, deep burgundy, dusty rose, charcoal text, and restrained teal accents. `Fraunces` (serif) carries headings, `Inter` carries body copy, and `IBM Plex Mono` carries eyebrows, units, and data labels. Theme tokens live in `.streamlit/config.toml`.
+- **Layout:** compact sidebar navigation, hairline rules, numbered sections, a connected metric band, and minimal 2px radii — no gradients, heavy cards, or decorative motion.
+- **Animated metrics:** KPI values count up with a **pure-CSS** `@property`/`counter()` animation (no JavaScript, no extra dependency). Values remain correct when motion is reduced.
+- **Illustrative 3D:** the Overview includes an interactive Plotly CC/MLO acquisition-geometry schematic. It is explicitly labelled as illustrative and **not** derived from, or a depiction of, any patient image.
+- **Accessibility:** visible focus rings, `prefers-reduced-motion` support, accessible counter fallbacks, and descriptive captions/tooltips on every figure.
+- **Responsiveness:** the metric band stacks to two then one column, charts reflow, and the 3D scene remains orbitable on narrow screens.
+
+### Data boundaries
+
+- **Image-level** (`sample_id`, one row per mammography view) and **patient-level** (`patient_id`) denominators are kept explicit in every metric, table, and chart.
+- All displayed counts, rates, model metrics, and findings are read from the cleaned CSV and locked JSON/CSV artifacts; nothing is retrained or invented at render time.
+- The application is retrospective research software and **not** a clinical decision support or diagnostic device.
 
 ---
 

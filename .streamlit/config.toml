@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#6E1B2E"
+backgroundColor = "#FAF6EF"
+secondaryBackgroundColor = "#FFFDF8"
+textColor = "#262421"
+borderColor = "#E3D9C7"
+baseRadius = "2px"
+showWidgetBorder = true
+showSidebarBorder = true
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+dataframeHeaderBackgroundColor = "#F2EBDD"
+dataframeBorderColor = "#E3D9C7"
+
+[browser]
+gatherUsageStats = false
